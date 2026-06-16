@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { services } from '../data';
-import { ServiceIcon } from '../icons';
+import { ServiceIcon, ArrowIcon } from '../icons';
 
 const COLORS = {
   mobile:    { icon: '#3b82f6', bg: 'linear-gradient(135deg,#eff6ff,#dbeafe)', glow: 'rgba(59,130,246,.26)',  border: '#bfdbfe' },
@@ -35,6 +35,16 @@ function useScrollReveal(ref) {
 export default function Expertise() {
   const gridRef = useRef(null);
   const visible = useScrollReveal(gridRef);
+  const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = e => { if (e.key === 'Escape') setSelected(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selected]);
+
+  const selectedColor = selected ? (COLORS[selected.k] || COLORS.custom) : null;
 
   return (
     <section id="expertise" style={{ padding: '96px 28px', background: '#fff' }}>
@@ -66,6 +76,7 @@ export default function Expertise() {
               <div
                 key={s.k}
                 className="ab-service-card"
+                onClick={() => setSelected(s)}
                 style={{
                   '--card-color': c.border,
                   '--icon-glow': c.glow,
@@ -84,6 +95,29 @@ export default function Expertise() {
           })}
         </div>
       </div>
+
+      {selected && (
+        <div className="ab-modal-overlay" onClick={() => setSelected(null)}>
+          <div className="ab-modal-card" onClick={e => e.stopPropagation()}>
+            <button className="ab-modal-close" onClick={() => setSelected(null)} aria-label="Close">×</button>
+
+            <div className="ab-modal-icon" style={{ background: selectedColor.bg, color: selectedColor.icon }}>
+              <ServiceIcon name={selected.k} />
+            </div>
+
+            <div className="ab-modal-heading-row">
+              <span className="ab-modal-bar" />
+              <h3 className="ab-modal-title">{selected.title}</h3>
+            </div>
+
+            <p className="ab-modal-desc">{selected.desc}</p>
+
+            <a href="#contact" className="ab-modal-cta" onClick={() => setSelected(null)}>
+              Discuss this service <ArrowIcon size={14} />
+            </a>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

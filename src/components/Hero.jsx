@@ -160,7 +160,7 @@ export default function Hero() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 34 }}>
             <a href="#contact" className="ab-btn-primary">Start a Project <ArrowIcon /></a>
-            <a href="#expertise" className="ab-btn-secondary">See Live Demo</a>
+            <a href="#expertise" className="ab-btn-secondary">Book a  Demo</a>
           </div>
 
           {/* Stats */}

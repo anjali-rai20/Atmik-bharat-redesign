@@ -68,7 +68,7 @@ a { text-decoration: none; color: inherit; }
 .ab-service-card {
   position: relative; overflow: hidden;
   background: #fff; border: 1.5px solid #eaeef7; border-radius: 18px; padding: 28px 24px;
-  cursor: default;
+  cursor: pointer;
   transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
 }
 /* shimmer sweep on hover */
@@ -512,19 +512,19 @@ a { text-decoration: none; color: inherit; }
 }
 .ab-v3-card:hover .ab-v3-name { color: #fff; }
 .ab-v3-role {
-  font-size: 12.5px; color: #3a5170; font-weight: 500; margin-bottom: 16px;
+  font-size: 12.5px; color: #8b9bc4; font-weight: 500; margin-bottom: 16px;
   transition: color .3s;
 }
-.ab-v3-card:hover .ab-v3-role { color: #5473a0; }
+.ab-v3-card:hover .ab-v3-role { color: #aebbe0; }
 
 /* Social icons */
 .ab-v3-social { display: flex; gap: 9px; }
 .ab-v3-sicon {
   display: grid; place-items: center;
   width: 32px; height: 32px; border-radius: 9px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.07);
-  color: #3a5170;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  color: #aebbe0;
   transition: background .25s, color .25s, border-color .25s, transform .25s;
   text-decoration: none;
 }
@@ -589,6 +589,58 @@ a { text-decoration: none; color: inherit; }
   opacity: 0; transition: opacity .4s;
 }
 .ab-v3-card:hover .ab-v3-accent { opacity: 1; }
+
+/* ── Expertise card modal ── */
+.ab-modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(11,27,59,.55);
+  backdrop-filter: blur(4px);
+  display: grid; place-items: center;
+  padding: 24px;
+  animation: ab-modal-fade .25s ease;
+}
+@keyframes ab-modal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.ab-modal-card {
+  position: relative;
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 36px 36px;
+  max-width: 440px; width: 100%;
+  box-shadow: 0 40px 90px rgba(11,27,59,.35);
+  animation: ab-modal-pop .32s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes ab-modal-pop { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+
+.ab-modal-close {
+  position: absolute; top: 18px; right: 18px;
+  width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: #f1f5f9; border: none; color: #475569;
+  font-size: 22px; line-height: 1; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.ab-modal-close:hover { background: #e2e8f0; color: #0b1b3b; }
+
+.ab-modal-icon {
+  width: 60px; height: 60px; border-radius: 16px;
+  display: grid; place-items: center; margin-bottom: 24px;
+}
+
+.ab-modal-heading-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ab-modal-bar { width: 4px; height: 26px; border-radius: 99px; background: linear-gradient(180deg,#1d4ed8,#7c3aed); flex-shrink: 0; }
+.ab-modal-title { font-family: 'Space Grotesk'; font-weight: 700; font-size: 22px; color: #0b1b3b; letter-spacing: -.02em; line-height: 1.25; }
+
+.ab-modal-desc { font-size: 15px; color: #475569; line-height: 1.65; margin-bottom: 28px; }
+
+.ab-modal-cta {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: linear-gradient(135deg,#2563eb,#1d4ed8); color: #fff;
+  font-size: 15px; font-weight: 600; padding: 14px 22px; border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(29,78,216,.3);
+  transition: transform .2s, box-shadow .2s;
+}
+.ab-modal-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(29,78,216,.4); }
 
 @media (max-width: 980px) {
   .ab-hero-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
